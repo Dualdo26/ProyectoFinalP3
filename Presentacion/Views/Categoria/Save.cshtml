@@ -1,0 +1,40 @@
+﻿@using Aplicacion.DTO
+@model CategoriaDTO
+
+@{
+    bool esEdicion = Model.Id != 0;
+    ViewData["Title"] = esEdicion ? "Editar Categoría" : "Nueva Categoría";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4>@(esEdicion ? "Editar Categoría" : "Crear Categoría")</h4>
+            </div>
+            <div class="card-body">
+
+                <form method="post" action="/Categoria/@(esEdicion ? "Edit" : "Create")">
+
+                    <input type="hidden" name="Id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" name="Nombre" value="@Model.Nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" name="Descripcion">@Model.Descripcion</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <a href="/Categoria/Index" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

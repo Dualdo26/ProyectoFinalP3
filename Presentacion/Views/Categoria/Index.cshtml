@@ -1,0 +1,52 @@
+﻿@using Aplicacion.DTO
+@model List<CategoriaDTO>
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col-6">
+            <h2>Categorías</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a href="/Categoria/Create" class="btn btn-primary">
+                + Nueva Categoría
+            </a>
+            <a href="/Gasto" class="btn btn-outline-secondary">
+                Ir a Gastos
+            </a>
+        </div>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">No hay categorías creadas.</div>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Nombre</td>
+                        <td>@item.Descripcion</td>
+                        <td>
+                            <a href="/Categoria/Edit/@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="/Categoria/Delete/@item.Id" class="btn btn-sm btn-danger">Borrar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

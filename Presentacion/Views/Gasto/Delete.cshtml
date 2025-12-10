@@ -1,0 +1,39 @@
+﻿@using Aplicacion.DTO
+@model SaveGastoDTO
+
+@{
+    ViewData["Title"] = "Borrar Gasto";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4>¿Estás seguro de borrar este gasto?</h4>
+                </div>
+                <div class="card-body">
+
+                    <h2 class="text-center mb-4">@Model.Descripcion</h2>
+
+                    <div class="alert alert-warning text-center">
+                        <strong>Monto: RD$ @Model.Monto.ToString("N2")</strong>
+                        <br>
+                        Esta acción no se puede deshacer.
+                    </div>
+
+                    <form method="post" action="/Gasto/DeletePost">
+
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">Sí, eliminar definitivamente</button>
+                            <a href="/Gasto/Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

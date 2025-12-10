@@ -1,0 +1,49 @@
+﻿@using Aplicacion.DTO
+@model SaveGastoDTO
+
+@{
+    // Cambiamos el título dinámicamente si es editar o crear
+    bool esEdicion = Model.Id != 0;
+    ViewData["Title"] = esEdicion ? "Editar Gasto" : "Crear Gasto";
+}
+<form method="post" action="/Gasto/@(esEdicion ? "Edit" : "Create")">
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Monto del Gasto</label>
+        <input type="number" step="0.01" min="0.01" class="form-control" name="Monto" value="@Model.Monto" required />
+
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-control" name="Descripcion" required>@Model.Descripcion</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Categoría</label>
+
+        <select class="form-select" name="CategoriaId" required>
+            <option value="">Seleccione una opción...</option>
+
+            @if (Model.Categorias != null)
+            {
+                foreach (var item in Model.Categorias)
+                {
+                    if (item.Id == Model.CategoriaId)
+                    {
+                        <option value="@item.Id" selected>@item.Nombre</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Id">@item.Nombre</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/Gasto/Index" class="btn btn-secondary">Volver</a>
+</form>

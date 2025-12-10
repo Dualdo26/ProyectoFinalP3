@@ -1,0 +1,78 @@
+﻿@using Aplicacion.DTO
+@model DashboardDTO
+
+@{
+    ViewData["Title"] = "Mis Gastos";
+}
+
+<div class="container mt-4">
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>💰 Mi Presupuesto</h5>
+                    <form method="post" action="/Gasto/ActualizarPresupuesto" class="d-flex gap-2">
+                        <input type="number" name="monto" class="form-control" value="@Model.PresupuestoLimite" min="0" step="0.01" required />
+                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card text-white @(Model.EsAlertaRoja ? "bg-danger" : "bg-success") shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Total Gastado</h5>
+                    <h2 class="fw-bold">RD$ @Model.TotalGastado.ToString("N2")</h2>
+                    <p>
+                        @(Model.EsAlertaRoja ? "¡CUIDADO! Has excedido tu presupuesto." : "¡Vas bien! Estás dentro del límite.")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-8">
+            <h3>Historial de Gastos</h3>
+        </div>
+        <div class="col-4 text-end">
+            <a href="/Gasto/Create" class="btn btn-success">+ Nuevo Gasto</a>
+        </div>
+    </div>
+
+    @if (Model.Gastos.Count == 0)
+    {
+        <div class="alert alert-light border">No hay gastos registrados.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Categoría</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Gastos)
+                {
+                    <tr>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td><span class="badge bg-secondary">@item.CategoriaNombre</span></td>
+                        <td>@item.Descripcion</td>
+                        <td class="fw-bold">RD$ @item.Monto.ToString("N2")</td>
+                        <td>
+                            <a href="/Gasto/Edit/@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a href="/Gasto/Delete/@item.Id" class="btn btn-sm btn-outline-danger">Borrar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

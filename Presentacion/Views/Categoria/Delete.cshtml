@@ -1,0 +1,24 @@
+﻿@using Aplicacion.DTO
+@model CategoriaDTO
+
+@{
+    ViewData["Title"] = "Borrar Categoría";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card border-danger d-inline-block p-4 shadow" style="max-width: 500px;">
+        <h3 class="text-danger">¿Estás seguro?</h3>
+        <p>Vas a eliminar la categoría: <strong>@Model.Nombre</strong></p>
+
+        <div class="alert alert-warning">
+            ⚠️ <strong>Cuidado:</strong> Si borras esto, podrías tener problemas con los gastos que ya usen esta categoría.
+        </div>
+
+        <form method="post" action="/Categoria/DeletePost">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="/Categoria/Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

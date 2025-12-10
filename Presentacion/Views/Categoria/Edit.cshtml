@@ -1,0 +1,39 @@
+﻿@using Aplicacion.DTO
+@model CategoriaDTO
+
+@{
+    ViewData["Title"] = "Editar Categoría";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4>Editar Categoría</h4>
+            </div>
+            <div class="card-body">
+
+                <form method="post" action="/Categoria/Edit">
+
+                    <input type="hidden" name="Id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" name="Nombre" value="@Model.Nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" name="Descripcion">@Model.Descripcion</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                        <a href="/Categoria/Index" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
